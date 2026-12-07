@@ -1,0 +1,208 @@
+1. Apa itu Supabase?
+Supabase adalah platform backend yang menyediakan berbagai layanan penting untuk membangun aplikasi modern tanpa harus mengembangkan dan mengelola seluruh komponen backend dari awal.
+Dibangun dengan PostgreSQL sebagai fondasi database-nya, Supabase menyediakan berbagai fitur terintegrasi, seperti database relasional, autentikasi pengguna, penyimpanan file, API yang dihasilkan secara otomatis, dan kemampuan real-time.
+Dengan fitur-fitur tersebut, developer dapat lebih berfokus pada pengembangan fitur aplikasi dan pengalaman pengguna tanpa harus menghabiskan terlalu banyak waktu untuk membangun infrastruktur backend yang umum digunakan.
+
+2. Fitur Utama Supabase
+- Database PostgreSQL
+Developer dapat membuat tabel, menentukan relasi antartabel, menulis query SQL, membuat index, serta menerapkan constraint untuk menjaga integritas data.
+- Authentication
+Supabase Auth menyediakan fitur autentikasi untuk mengelola identitas pengguna, seperti registrasi, login, pengelolaan session, dan berbagai metode autentikasi lainnya. Selain itu juga dapat diintegrasikan dengan Row Level Security (RLS) pada PostgreSQL untuk membatasi data yang boleh diakses atau dimodifikasi oleh pengguna tertentu.
+- File Storage
+Supabase Storage menyediakan fasilitas untuk mengunggah, menyimpan, dan mengakses file seperti gambar, dokumen, dan PDF. File dapat dikelompokkan ke dalam bucket dan diatur menggunakan kebijakan akses yang sesuai dengan kebutuhan aplikasi.
+- API dihasilkan secara Otomatis
+Salah satu keunggulan Supabase adalah kemampuannya menyediakan API untuk berinteraksi dengan database PostgreSQL. Developer dapat melakukan operasi seperti mengambil data, menambahkan record baru, memperbarui data, dan menghapus record melalui API atau client library yang disediakan Supabase. Namun API yang dihasilkan belum mengakomodir bisnis kompleks.
+- Kemampuan real-time
+Supabase Realtime memungkinkan aplikasi menerima pembaruan ketika terjadi perubahan data yang relevan, serta mendukung beberapa kebutuhan komunikasi real-time lainnya.
+
+3. Bagaimana Supabase Bekerja?
+Frontend dapat berkomunikasi dengan Supabase melalui API yang telah disediakan Supabase dengan mengunduh package supabase pada Next.Js. Supabase memproses permintaan tersebut dan meneruskan ke database postrges maupun storage supabase.
+Secara sederhana, arsitekturnya sebagai berikut:
+Frontend (Next.Js) -> Supabase API -> PostgreSQL Database and Storage
+Frontend juga dapat memanfaatkan package supabase untuk proses authentikasi dan authorisasi (Supabase Auth)
+
+4. Implementasi Supabase dengan Next.Js
+4.1. Membuat project supabase
+    - login atau buat akun supabase pada link berikut https://supabase.com/
+    - buka supabase dashboard -> pilih new project -> tentukan organization dan nama project
+    - buat database password yang kuat
+    - pilih region sesuai dengan target market aplikasi
+    - create new project
+
+4.2. Membuat project Next.Js
+    - npx create-next-app@latest <nama-project-anda> -y
+    - cd <nama-project-anda>
+    - npm run dev dan akses project kamu pada Website
+
+4.3. Menginstal Supabase Client
+    - npm install @supabase/supabase-js @supabase/ssr
+        @supabase/supabase-js menyediakan client untuk berkomunikasi dengan layanan supabase
+        @supabase/ssr membantu mengelola autentikasi dan session Supabase pada aplikasi Next.Js
+
+4.4. Mengatur Environment Variables
+Untuk menghubungkan Next.Js dengan project Supabase, kita membutuhkan dua informasi utama:
+    - project URL: alamat endpoint project Supabase
+    - Publishable Key: key yang digunakan aplikasi untuk mengakses Supabase melalui Data API
+Buat file .env.local pada root directory project Next.Js dengan isi sebagai berikut:
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
+
+4.5. Membuat Supabase Client
+Dalam Next.Js App Router, kita sebaiknya memisahkan konfigurasi Supabase client berdasarkan lingkungan eksekusinya:
+    - browser client untuk client component
+    - server client untuk server component, server action, dan route handlers
+Buat struktur direktori berikut:
+src/
+└── lib/
+    └── supabase/
+        ├── client.ts
+        └── server.ts
+
+4.5.1. Supabase client.ts
+import { createBrowserClient } from "@supabase/ssr";
+
+export function createClient() {
+  return createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+  );
+}
+
+Browser client digunakan ketika kita membutuhkan interaksi supabase dari komponen yang berjalan di browser, misalnya mengambil data melalui interaksi pengguna atau melakukan operasi tertentu dari Client component
+
+4.5.2. Supabase server.ts
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+
+export async function createClient() {
+  const cookieStore = await cookies();
+
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options)
+            );
+          } catch {
+            // Cookie updates are handled by the Proxy.
+          }
+        },
+      },
+    }
+  );
+}
+
+Server Client menggunakan cookies untuk mengelola session pengguna. Dengan pendekatan ini, aplikasi Next.js dapat mengakses Supabase dari sisi server sekaligus mendukung autentikasi berbasis session.
+
+4.6. Mengatur Proxy untuk Session Management
+Supabase menggunakan mekanisme cookie-based authentication ketika diintegrasikan dengan Next.js SSR.
+Proxy bertugas membantu memperbarui token autentikasi yang sudah kedaluwarsa dan meneruskan cookies yang diperbarui ke browser maupun request berikutnya.
+buat file src/proxy.ts (untuk isi proxy.ts dapat mencari di dokumentasi Next.Js)
+
+4.7. Membuat Database Table di Supabase
+Setelah konfigurasi koneksi selseai, selanjutnya kita akan membuat tabel untuk menyimpan data artikel.
+Buka supabase dashboard, kemudian:
+    - Pilih menu SQL Editor
+    - Klik New query -> masukkan query -> klik run
+Contoh query:
+CREATE TABLE public.articles (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO public.articles (title, content)
+VALUES
+(
+    'Getting Started with Supabase',
+    'Introduction to Supabase and PostgreSQL.'
+),
+(
+    'Understanding Next.js',
+    'An introduction to Next.js App Router.'
+);
+
+4.8. Mengaktifkan Row Level Security (RLS)
+Salah satu hal penting ketika menggunakan Supabase adalah pengaturan hak akses database melalui Row Level Security.
+ALTER TABLE public.articles
+ENABLE ROW LEVEL SECURITY;
+
+Jika artikel memang ditujukan untuk dibaca secara publik, buat policy berikut:
+CREATE POLICY "Public can read articles"
+ON public.articles
+FOR SELECT
+TO anon, authenticated
+USING (true);
+
+Dengan policy tersebut, pengguna yang belum login maupun yang sudah login dapat membaca data artikel.
+Namun, policy tersebut hanya memberikan akses membaca. Operasi INSERT, UPDATE, dan DELETE tetap memerlukan policy tersendiri sesuai kebutuhan aplikasi.
+
+4.9. Menampilkan Data Artikel pada Next.Js
+    - buat file src/app/articles/page.tsx
+
+kurang lebih isinya seperti berikut:
+import { createClient } from "@/lib/supabase/server";
+
+export default async function ArticlesPage() {
+  const supabase = await createClient();
+
+  const { data: articles, error } = await supabase
+    .from("articles")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
+
+  return (
+    <main>
+      <h1>Article List</h1>
+
+      {articles.map((article) => (
+        <div key={article.id}>
+          <h2>{article.title}</h2>
+          <p>{article.content}</p>
+        </div>
+      ))}
+    </main>
+  );
+}    
+
+4.10. Melakukan Operasi CRUD
+Untuk Create:
+const { data, error } = await supabase
+  .from("articles")
+  .insert({
+    title: "Learning Supabase",
+    content: "Understanding Supabase CRUD operations."
+  })
+  .select();
+
+Untuk Read:
+const { data, error } = await supabase
+  .from("articles")
+  .select("*");
+
+Untuk Update:
+const { data, error } = await supabase
+  .from("articles")
+  .update({
+    title: "Updated Supabase Article"
+  })
+  .eq("id", 1)
+  .select();
+
+Untuk Delete:
+const { error } = await supabase
+  .from("articles")
+  .delete()
+  .eq("id", 1);
