@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import BookCard, { DataBookCard } from '../../components/BookCard';
 import bookshelfCategories from '@/data/bookshelf-category.json';
@@ -24,7 +24,7 @@ const Page = () => {
 
   const [visibleItems, setVisibleItems] = useState(6);
 
-  async function fetchBookshelfs() {
+  const fetchBookshelfs = useCallback(async () => {
     setLoadingBookshelf(true);
     try {
       const queryParams = new URLSearchParams();
@@ -42,7 +42,7 @@ const Page = () => {
         setLoadingBookshelf(false);
       }, 500);
     }
-  }
+  }, [searchQuery, selectedCategory]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
@@ -73,7 +73,7 @@ const Page = () => {
 
   useEffect(() => {
     fetchBookshelfs();
-  }, [searchQuery, selectedCategory]);
+  }, [fetchBookshelfs]);
 
   // Ambil buku highlight pertama secara aman
   const highlightBook = highlightBookshelfs && highlightBookshelfs.length > 0 ? highlightBookshelfs[0] : null;
@@ -89,7 +89,7 @@ const Page = () => {
             <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 tracking-wider">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>CONTINUOUS LEARNING</span>
-              <span className="text-slate-600">// reading_log</span>
+              <span className="text-slate-600">{"// reading_log"}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
               My Bookshelf <span className="text-cyan-400">&</span> Notes

@@ -17,7 +17,7 @@ export default function Footer() {
               <span className="font-extrabold text-white text-base tracking-tight">
                 DevArchitect
               </span>
-              <span className="text-slate-600">//</span>
+              <span className="text-slate-600">{"//"}</span>
               <span className="text-xs font-mono text-cyan-400 tracking-wider">
                 Systemic Architecture
               </span>
