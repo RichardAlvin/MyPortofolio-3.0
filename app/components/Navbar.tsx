@@ -1,63 +1,144 @@
-"use client"
-import React, { useState } from 'react';
-import Link from "next/link";
-import "./Navbar.css";
+'use client'
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-const Navbar = () => {
-  const [isClick, setisClick] = useState(false);
-
-  const toggleNavbar = () => {
-    setisClick(!isClick);
-  };
-
-  return (
-    <nav className="navbar">
-        <div>
-          <Link href="/" className="navbar-title"><b>Richard Alvin</b></Link>
-        </div>
-        <ul className="navbar-links">
-            <Link href="/works"><li>Works</li></Link>
-            <Link href="/articles"><li>Articles</li></Link>
-            <Link href="/cv"><li>CV</li></Link>
-            <Link href="https://rap-pacman.netlify.app/"><li>Games</li></Link>
-        </ul>
-        <div className="navbar-socials">
-            <Link href="https://github.com/RichardAlvin" className="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-github" viewBox="0 0 16 16">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-                </svg>
-                Github</Link>
-            <Link href="https://www.linkedin.com/in/richard-alvin-pratama/" className="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-linkedin" viewBox="0 0 16 16">
-                    <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-                </svg>
-                LinkedIn</Link>
-        </div>
-        <div className="toggle-btn">
-          <button onClick={toggleNavbar}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className="bi bi-list" viewBox="0 0 16 16">
-              <path fillRule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
-            </svg>
-          </button>
-        </div>
-        {isClick && (<div className="dropdown-menu">
-          <Link href="/works"><li>Works</li></Link>
-          <Link href="/articles"><li>Articles</li></Link>
-          <Link href="/cv"><li>CV</li></Link>
-          <Link href="https://rap-pacman.netlify.app/"><li>Games</li></Link>
-          <li>        
-            <div className="navbar-socials-res">
-              <Link href="#" className="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-github" viewBox="0 0 16 16">
-                      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-                  </svg>
-                  Github</Link>
-              <Link href="#" className="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-linkedin" viewBox="0 0 16 16">
-                      <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-                  </svg>
-                  LinkedIn</Link>
-            </div>
-          </li>
-        </div>)}
-    </nav>
-  )
+interface NavItem {
+  label: string;
+  href: string;
 }
 
-export default Navbar
+const NAV_LINKS: NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Works', href: '/works' },
+  { label: 'Articles', href: '/articles' },
+  { label: 'Bookshelf', href: '/bookshelf' },
+  { label: 'CV', href: '/cv' },
+  { label: 'Games', href: 'https://rap-pacman.netlify.app/'}
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Tutup menu mobile ketika navigasi berubah
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#060d20]/80 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20'
+          : 'bg-[#060d20]/40 backdrop-blur-sm border-b border-slate-800/40'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        {/* Brand Logo / Wordmark */}
+        <Link 
+          href="/" 
+          className="flex items-center gap-2 group font-semibold tracking-tight text-white transition-opacity hover:opacity-90"
+        >
+          <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white">
+            Richard Alvin
+          </span>
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform" />
+        </Link>
+
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-1 sm:gap-2">
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`relative px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'text-white font-semibold'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)]" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Trailing Action Button */}
+        <div className="hidden md:flex items-center gap-3">
+          <Link
+            href="/contact"
+            className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-950 hover:bg-slate-100 transition-all duration-150 shadow-sm hover:shadow"
+          >
+            Contact
+          </Link>
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <div className="flex md:hidden items-center gap-2">
+          <Link
+            href="/contact"
+            className="px-3 py-1 text-xs font-semibold rounded-md bg-white text-slate-950"
+          >
+            Contact
+          </Link>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 focus:outline-none"
+          >
+            {mobileMenuOpen ? (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
+
+      </div>
+
+      {/* Mobile Dropdown Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-b border-slate-800 bg-[#060d20]/95 backdrop-blur-xl px-4 pt-2 pb-5 space-y-1 animate-in fade-in slide-in-from-top-2 duration-150">
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'text-cyan-400 bg-cyan-950/30 border border-cyan-500/20'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </header>
+  );
+}

@@ -7,9 +7,10 @@ const layout = ({ children } : { children : React.ReactNode }) => {
   return (
     <>
       <Navbar />
-      <div className='root-page'>
+      {/* pt-16 agar konten halaman tidak tertutup oleh fixed navbar */}
+      <main className="flex-1 pt-16">
         {children}
-      </div>
+      </main>
       <Footer />
     </>
   )

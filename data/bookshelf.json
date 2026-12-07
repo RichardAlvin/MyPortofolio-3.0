@@ -1,0 +1,21 @@
+[
+    {
+        "id": 1,
+        "title": "Library & LibreOffice for PDF Processing in .NET",
+        "slug": "library-libreoffice-for-pdf-processing-in-net",
+        "category": "other",
+        "author": "",
+        "pageCount": 400,
+        "currentChapter": "",
+        "progressPercent": 50,
+        "description": "",
+        "summary": "",
+        "review": "",
+        "rating": 5,
+        "image": "/assets/article/library-libreoffice-for-pdf-processing-net/cover.png",
+        "isHighlight": true,
+        "createdAt": "2025-02-27T10:30:00Z",
+        "createdBy": "",
+        "updatedAt": ""
+    }
+]

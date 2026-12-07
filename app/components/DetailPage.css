@@ -1,130 +1,202 @@
-.detail-page-header {
-    margin: 3% 20%;
-    border-bottom: 1px solid black;
-}
-
-.detail-page-header h1{
-  line-height: 52px;
-  letter-spacing: -0.011em;
-  font-size: 42px;
-  margin-bottom: 32px;
-  margin-top: 1.19em;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.detail-page-header-info {
-  margin-bottom: 20px;
-}
-
-.author-name {
-  color: #333;
-  line-height: 24px;
-  font-size: 16px;
-  font-weight: 400;
-  display: block;
-}
-
-.article-meta {
-  color: #777;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  display: block;
-}
-
-.circle-1,
-.circle-2 {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.circle-1 {
-  width: 300px;
-  height: 300px;
-  background: rgba(255, 182, 193, 0.2); /* Light blue */
-  top: 20px;
-  left: 20%;
-  z-index: -3;
-}
-
-.circle-2 {
-  width: 400px;
-  height: 400px;
-  background: rgba(173, 216, 230, 0.2); /* Light pink */
-  bottom: -100px;
-  right: 35%;
-  z-index:-2;
-}
-
-/* Description styling */
+/* Typography for the HTML description of a work / article (dark theme) */
 .detail-page-body {
-  margin: 3% 20%;
-    background-color: white;
-    min-height: 100vh;
-    font-size: 20px;
-    line-height: 32px;
-    letter-spacing: -0.003em;
-    text-align: justify;
+  color: #cbd5e1; /* slate-300 */
+  font-size: 1.0625rem;
+  line-height: 1.85;
 }
 
-.detail-page-body a {
-  color: #36c;
-  text-decoration: underline;
-}
-
-.detail-page-body ul {
-  list-style-type: disc;  /* Pastikan bullet muncul */
-  padding-left: 8%;    /* Tambahkan padding agar bullet terlihat */
-}
-
-.detail-page-body li {
-  margin-bottom: 5px; /* Beri jarak antar item */
+.detail-page-body p {
+  margin-bottom: 1.25rem;
 }
 
 .detail-page-body .subtitle {
-  font-weight: bold;
   display: block;
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
 }
 
-.detail-page-body img{
-  border: 1px solid black;
-  width: 80%;
-  margin-top: 10px;
-  margin-bottom: 20px;
+.detail-page-body p:first-child .subtitle:first-child {
+  margin-top: 0;
 }
 
-.detail-page-body p{
-  margin-bottom: 15px;
+/* Headings from Markdown ("## ..." / "### ...") use the same look as .subtitle */
+.detail-page-body h2,
+.detail-page-body h3,
+.detail-page-body h4 {
+  margin: 2.25rem 0 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
 }
 
+.detail-page-body h2 { font-size: 1.375rem; }
+.detail-page-body h3 { font-size: 1.175rem; }
+.detail-page-body h4 { font-size: 1.05rem; }
 
-@media (max-width: 576px) {
-  .detail-page-header {
-    margin: 3% 8%;
-  }
+.detail-page-body > h2:first-child,
+.detail-page-body > h3:first-child {
+  margin-top: 0;
+}
 
+.detail-page-body em {
+  color: #e2e8f0;
+}
+
+.detail-page-body blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid #22d3ee;
+  color: #94a3b8;
+}
+
+.detail-page-body pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.detail-page-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.detail-page-body hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid #1e293b;
+}
+
+.detail-page-body table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.detail-page-body th,
+.detail-page-body td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #1e293b;
+  text-align: left;
+}
+
+.detail-page-body th {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.detail-page-body b,
+.detail-page-body strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.detail-page-body i {
+  color: #e2e8f0;
+}
+
+.detail-page-body a {
+  color: #67e8f9; /* cyan-300 */
+  text-decoration: underline;
+  text-decoration-color: rgba(103, 232, 249, 0.4);
+  text-underline-offset: 3px;
+  word-break: break-word;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.detail-page-body a:hover {
+  color: #a5f3fc;
+  text-decoration-color: currentColor;
+}
+
+.detail-page-body ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.detail-page-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.detail-page-body li {
+  margin-bottom: 0.4rem;
+  padding-left: 0.25rem;
+}
+
+.detail-page-body li::marker {
+  color: #22d3ee; /* cyan-400 */
+}
+
+.detail-page-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border: 1px solid #1e293b; /* slate-800 */
+  border-radius: 12px;
+}
+
+.detail-page-body figure {
+  margin: 1.5rem 0;
+}
+
+.detail-page-body figure img {
+  margin-bottom: 0.5rem;
+}
+
+/* "figcatpion" is the tag name used in the data files */
+.detail-page-body figcaption,
+.detail-page-body figcatpion {
+  display: block;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b; /* slate-500 */
+}
+
+.detail-page-body iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 1.5rem 0;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.detail-page-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+
+.detail-page-body .desc-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
   .detail-page-body {
-    margin: 5% 8%;
-    background-color: white;
-    min-height: 100vh;
-    font-size: 18px;
-    line-height: 28px;
-    letter-spacing: -0.003em;
+    font-size: 1rem;
+    line-height: 1.75;
   }
 
-  .detail-page-header h1{
-    line-height: 38px;
-    letter-spacing: -0.014em;
-    font-size: 32px;
-    margin-bottom: 24px;
-    margin-top: 1.01em;
-    font-weight: 700;
-    font-style: normal;
+  .detail-page-body .desc-2-col {
+    grid-template-columns: 1fr;
   }
-
-  .detail-page-body img{
-    width: 100%;
-  }
-  
 }

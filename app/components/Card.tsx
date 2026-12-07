@@ -21,21 +21,28 @@ const Card: React.FC<CardProps> = ({ data, basePath }) => {
   if (!data) return null;
 
   return (
-    <a className="card-container" href={`/${basePath}/${data.slug}`}>
+    <a className="card-link" href={`/${basePath}/${data.slug}`}>
       <div className="card">
         <div className="card-image">
-          <Image
+          {data.image ? (
+            <Image
               src={data.image}
               alt={data.title}
-              width={340} 
-              height={180}
+              width={640}
+              height={360}
               className="image"
             />
+          ) : (
+            // Belum ada cover: tampilkan placeholder, jangan render <img src="">
+            <div className="card-image-placeholder" aria-hidden>
+              <span>{(data.category || "Work").toUpperCase()}</span>
+            </div>
+          )}
         </div>
         <div className="card-content">
+          <span className="card-category">{data.category || "Uncategorized"}</span>
           <h3>{data.title}</h3>
-          <p><strong>{data.category || "Uncategorized"}</strong></p>
-          <p>{formatDate(data.createdAt)}</p>
+          <p className="card-date">{formatDate(data.createdAt)}</p>
         </div>
       </div>
     </a>

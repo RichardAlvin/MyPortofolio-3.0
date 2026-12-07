@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "marked": "^18.4.0",
     "next": "15.1.11",
     "next-sanity": "^9.8.29-canary.0",
     "react": "^19.0.0",

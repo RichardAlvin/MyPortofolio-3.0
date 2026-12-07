@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "name": "History",
+        "slug": "history"
+    },
+    {
+        "id": 2,
+        "name": "Self Improvement",
+        "slug": "self-improvement"
+    },
+    {
+        "id": 3,
+        "name": "Economy",
+        "slug": "economy"
+    },
+    {
+        "id": 4,
+        "name": "Religion",
+        "slug": "religion"
+    },
+    {
+        "id": 5,
+        "name": "Other",
+        "slug": "other"
+    }
+]

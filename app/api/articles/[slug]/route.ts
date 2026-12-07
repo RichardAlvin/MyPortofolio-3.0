@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import data from "@/data/article.json";
+import { getContentBySlug } from "@/app/lib/content";
+
+// Konten dibaca dari content/articles/<slug>.md (lihat content/README.md)
+export const dynamic = "force-dynamic";
 
 export async function GET(
-  req: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
 
@@ -11,7 +14,7 @@ export async function GET(
     return NextResponse.json({ error: "Slug parameter is missing" }, { status: 400 });
   }
 
-  const article = data.find((x) => x.slug === slug);
+  const article = getContentBySlug("articles", slug);
 
   if (!article) {
     return NextResponse.json({ error: "Article not found" }, { status: 404 });
